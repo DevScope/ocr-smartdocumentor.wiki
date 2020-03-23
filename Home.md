@@ -33,8 +33,6 @@ Customize SmartDocumentor
 * [2.3 Project Structure ](https://github.com/DevScope/ocr-smartdocumentor/wiki/project-structure)
 * [2.4 Workers ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workers)
 * [2.5 Plugins ](https://github.com/DevScope/ocr-smartdocumentor/wiki/plugins)
-* [2.5.1 Scan Plugin ](https://github.com/DevScope/ocr-smartdocumentor/wiki/scan-plugin)
-* [2.5.2 Review Plugin ](https://github.com/DevScope/ocr-smartdocumentor/wiki/review-plugin)
 * [2.6 Debug ](https://github.com/DevScope/ocr-smartdocumentor/wiki/debug)
 
 Installation 
