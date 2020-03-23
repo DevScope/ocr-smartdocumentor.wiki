@@ -1,8 +1,10 @@
 ![smartdocumentor.png](https://raw.githubusercontent.com/DevScope/ocr-smartdocumentor/master/docs/media/smartdocumentor.png "SmartDocumentor")
 
-# SmartDocumentor Technical Documentation
+# Technical Documentation
+Welcome to SmartDocumentor wiki. 
 
-* [1. Introduction ](https://github.com/DevScope/ocr-smartdocumentor/wiki/introduction)
+Introduction
+============
 
 * [1.1 Overview ](https://github.com/DevScope/ocr-smartdocumentor/wiki/overview)
 
@@ -22,7 +24,8 @@
 
 * [1.2 Extensibility and future versions](https://github.com/DevScope/ocr-smartdocumentor/wiki/extensibility-and-future-versions)
 
-* [2. Customize SmartDocumentor ](https://github.com/DevScope/ocr-smartdocumentor/wiki/customize-smartdocumentor)
+Customize SmartDocumentor
+============
 
 * [2.1 Client Configuration ](https://github.com/DevScope/ocr-smartdocumentor/wiki/client-configuration)
 
@@ -60,7 +63,8 @@
 
 * [2.6 Debug ](https://github.com/DevScope/ocr-smartdocumentor/wiki/debug)
 
-* [3. Installation ](https://github.com/DevScope/ocr-smartdocumentor/wiki/installation)
+Installation 
+============
 
 * [3.1 Checklist ](https://github.com/DevScope/ocr-smartdocumentor/wiki/checklist)
 
@@ -100,7 +104,8 @@
 
 * [3.5 Update SmartDocumentor Plugin ](https://github.com/DevScope/ocr-smartdocumentor/wiki/update-smartdocumentor-plugin)
 
-* [4. Troubleshooting Overview ](https://github.com/DevScope/ocr-smartdocumentor/wiki/troubleshooting-overview)
+Troubleshooting Overview
+============
 
 * [4.1 Introduction ](https://github.com/DevScope/ocr-smartdocumentor/wiki/introduction-1)
 
