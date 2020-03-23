@@ -11,9 +11,6 @@ file will be approached in the following sections.
 
 !["sdconfig_folder.png"](https://github.com/DevScope/ocr-smartdocumentor/blob/master/docs/media/sdconfig_folder.png "SDconfig Folder")
 
-2‑1 SDConfig example folder
-
 Inside the folder Workspaces it is possible to set one or many
 workspaces. Each workspace has a different name and
-**workspace.config.xml**, this workflow will be approached in the 2.2
-Workflow section.
+**workspace.config.xml**, this workflow will be approached in the [2.2 Workflow ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workflow-1) section.
