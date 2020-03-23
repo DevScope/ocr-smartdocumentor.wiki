@@ -109,24 +109,16 @@ Adding a new field to the document
 **SmartDocumentor.Client.Fields.xml:**
 
 -   **OrderId** = \"1\" - Ordering index on the form.
-
 -   **Id** = \"1\" - Internal id up to 100 is reserved for native SD
     fields.
-
 -   **Type** = \"Textbox\" - Accepts 3 types: Textbox, Combobox or
     Checkbox.
-
 -   **Label** = \"Supplier TIN\" - Description that appears on the form.
-
 -   **Name** = \"VendorVAT\" - Internal name, in the custom fields
     follows the standard name of the project name.
-
 -   **Required** = \"false\" - Whether "True" or "False" if mandatory.
-
 -   **Visible** = \"true\" - Whether "True" or "False" if visible.
-
 -   **Enable** = \"true\" - Whether "True" or "False" if editable.
-
 -   **Pattern** = **"**\[0-9\]**"** -- Regex expression to validate.
 ````
 1.	<?xml version="1.0" encoding="utf-8" ?>
