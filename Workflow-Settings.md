@@ -80,3 +80,42 @@ within CustomPropertyEditorList.
 
 The **PipelineList** is a long set of steps that are explained better in
 the following sections.
+
+### Local Vs Global
+
+To better understand the steps inside the pipeline list, it\'s better to
+start by referencing that each step corresponds to action inside one of
+SmartDocumentor' s workers. These steps can be global - in the client's
+central process, or local - in the client custom plugin.
+
+In a simpler way, steps that include the tag *"Workspace:"* are global
+and all the others are local. The next sample, of the configuration,
+shows a possible pipeline where a document goes from, global state,
+*ToIntegrate* to either, local states, *Integrate* or *Deleted* and back
+to a global state.
+
+```{=html}
+177.	<Step From="Workspace:ToIntegrate" Using="RouterWorker" To="Integrated">
+178.	  <SettingList>
+179.	    <Setting Name="route:Integrate" Value="&quot;{$ReviewAction}&quot;==&quot;Integrate Document&quot;" />
+180.	    <Setting Name="route:Deleted" Value="&quot;{$ReviewAction}&quot;==&quot;Delete Document&quot;" />
+181.	  </SettingList>
+182.	</Step>
+183.	<Step From="Deleted" Using="TaskUploadWorker" To="Workspace:Deleted">
+184.	  <RetryPolicyConfig Type="RetryN" NumberOfRetries="5" IntervalBetweenRetries="5" />
+185.	  <SettingList />
+186.	</Step>
+187.	<Step From="Integrate" Using="GenericOutputWorker" To="Integrated" Assembly="SmartDocumentor.GenericPlugin.Demo" Namespace="SmartDocumentor.GenericPlugin.Demo.Workers">
+188.	  <SettingList>
+189.	    <Setting Name="OutputFolder" Value="C:\devscope\DemoInvoice\Output" />
+190.	    <Setting Name="ConfigFileName" Value="SmartDocumentor.GenericPlugin.InvoiceDemo.Fields.xml" />
+191.	    <Setting Name="PluginId" Value="Invoice" />
+192.	  </SettingList>
+193.	</Step>
+194.	<Step From="Integrated" Using="TaskUploadWorker" To="Workspace:Final">
+195.	  <SettingList />
+196.	</Step> 
+```
+When recovering documents back to a certain state only global states
+will be accepted. The accepted global steps are the ones seen in the
+status of the table in section 1.1.7.2 Description.
