@@ -73,3 +73,97 @@ the class.
 15.		var locationId = customProperties[Constants.Settings.LocationId].ToString();
 16.	} 
 ````
+#### Workflow Sequence
+
+Next is possible to see how the sequence workflow when opening the review station and processing each file.
+
+The next diagram is a simplified version of the sequence diagram, showing the methods call in a more intuitive maner. 
+
+!["review.png"](https://github.com/DevScope/ocr-smartdocumentor/blob/master/docs/media/review.png "Review Station Plugin")
+
+
+#### Template
+
+A template based in a template will be like the generic plugin, but will
+include in the workspace config a reference to the template under the
+PropertyList:
+````
+28.	<PropertyList>
+29.	    <Property ID="ReviewActions" Value="Integrate Document|GesDoc|Send to GesDoc|1;Retry|Retry|Retry|7;Delete Document|Delete|Delete Document|2;" />
+30.	    <Property ID="ReviewTemplates" Value="Template1; Template2" />
+31.	</PropertyList> 
+````
+Also, the Review Plugin must inherit from BaseTemplateReviewPlugin.
+````
+1.	public partial class ReviewPlugin2 : BaseTemplateReviewPlugin
+2.	    {}
+````
+ The implementation will similar to the generic plugin described next.
+
+#### Generic Plugin
+
+Review plugin allows adding new fields and logic to the documents
+processing.
+
+Adding a new field to the document
+**SmartDocumentor.Client.Fields.xml:**
+
+-   **OrderId** = \"1\" - Ordering index on the form.
+
+-   **Id** = \"1\" - Internal id up to 100 is reserved for native SD
+    fields.
+
+-   **Type** = \"Textbox\" - Accepts 3 types: Textbox, Combobox or
+    Checkbox.
+
+-   **Label** = \"Supplier TIN\" - Description that appears on the form.
+
+-   **Name** = \"VendorVAT\" - Internal name, in the custom fields
+    follows the standard name of the project name.
+
+-   **Required** = \"false\" - Whether "True" or "False" if mandatory.
+
+-   **Visible** = \"true\" - Whether "True" or "False" if visible.
+
+-   **Enable** = \"true\" - Whether "True" or "False" if editable.
+
+-   **Pattern** = **"**\[0-9\]**"** -- Regex expression to validate.
+````
+1.	<?xml version="1.0" encoding="utf-8" ?>
+2.	<Plugins>
+3.	  <Plugin Id="Invoice">
+4.	    <Fields>
+5.	      <Field OrderId="1" Id="1" Type="Textbox" Label="Nif Fornecedor" Name="VendorVAT" Required="true" Visible="true" Enable="true" />
+6.	      <Field OrderId="2" Id="100" Type="Textbox" Label="Nif Empresa" Name="ClientVAT" Required="true" Visible="true" Enable="true" NoNormalization="true"/>
+7.	      <Field OrderId="3" Id="4" Type="Textbox" Label="Nº Documento" Name="DocNumber" Required="true" Visible="true" Enable="true" NoNormalization="true"/>
+8.	      <Field OrderId="4" Id="5" Type="Textbox" Label="Data de Emissão" Name="DocDate" Required="true" Visible="true" Enable="true" />
+9.	      <Field OrderId="2000" Id="1001" Type="CustomSingleColumnGrid" Label="Guias de remessa" Name="PONumbers" Required="true" Visible="true" Enable="true" />
+10.	    </Fields>
+11.	  </Plugin>
+12.	</Plugins>
+````
+
+Create a Custom field is simples as defining a new field in the
+SmartDocumentor.Client.Fields.xml.
+
+Constants are defined in a class, most common is **Constants.cs** In the
+case of adding a new field, the constant must contain the value that was
+placed in the Field Name in the **SmartDocumentor.Client.Fields.xml**
+file. 
+
+##### Field Custom Validation
+
+Validations are defined in the **InvoiceReviewPlugin.cs** file.
+
+1.  public override bool IsFieldValid(ICaptureFieldEditor field, out
+    string errorMessage)
+
+ The method is iterated through all fields on the form and allows us to
+define validation for each field. The results are processed in the
+**ExportDocumentWorker.cs** file.
+
+-   **item.GetPropertyValue** - returns the value of the field that is
+    stored in the task.
+
+The new fields must be defined in the **CreateRequest** object, like the
+existing ones.
