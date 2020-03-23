@@ -2,7 +2,7 @@
 
 # SmartDocumentor Technical Documentation
 
-* [1. Introduction ](#https://github.com/DevScope/ocr-smartdocumentor/wiki/introduction)
+* [1. Introduction ](#https://github.com/DevScope/ocr-smartdocumentor/wiki/Introduction)
 
 * [1.1 Overview ](#https://github.com/DevScope/ocr-smartdocumentor/wiki/overview)
 
