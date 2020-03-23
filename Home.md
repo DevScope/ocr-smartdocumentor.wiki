@@ -3,6 +3,10 @@
 # Technical Documentation
 Welcome to SmartDocumentor wiki. 
 
+|  Version        | Date             | Changes          | Author          |
+| ---------------- |:----------------:|:----------------:|:---------------:|
+| V 1.0            | 17-02-2020       | Initial Document |Luís Maia        |
+
 Introduction
 ============
 
