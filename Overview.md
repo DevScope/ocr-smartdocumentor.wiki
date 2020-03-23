@@ -1,6 +1,3 @@
-Overview
---------
-
 SmartDocumentor is a product developed entirely by DevScope which allows
 for intelligent document data capture. The data capture follows the
 highest standards, using protocols such as Barcode, OCR (recognition of
