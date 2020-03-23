@@ -26,7 +26,7 @@ Customize SmartDocumentor
 * [2.1.1 Service Configuration ](https://github.com/DevScope/ocr-smartdocumentor/wiki/service-configuration)
 * [2.1.2 Storage Configuration ](https://github.com/DevScope/ocr-smartdocumentor/wiki/storage-configuration)
 * [2.1.3 Plafond ](https://github.com/DevScope/ocr-smartdocumentor/wiki/plafond)
-* [2.2 Workflow ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workflow-1)
+* [2.2 Workflow ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workflow-files)
 * [2.2.1 Workspace.config.xml ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workspace.config.xml)
 * [2.2.2 Local Vs Global ](https://github.com/DevScope/ocr-smartdocumentor/wiki/local-vs-global)
 * [2.2.3 Scan Station ](https://github.com/DevScope/ocr-smartdocumentor/wiki/scan-station)
