@@ -32,8 +32,6 @@ Customize SmartDocumentor
 * [2.2.3 Process Station ](https://github.com/DevScope/ocr-smartdocumentor/wiki/process-station)
 * [2.3 Project Structure ](https://github.com/DevScope/ocr-smartdocumentor/wiki/project-structure)
 * [2.4 Workers ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workers)
-* [2.4.1 SmartDocumentor ](https://github.com/DevScope/ocr-smartdocumentor/wiki/smartdocumentor)
-* [2.4.2 Custom Worker ](https://github.com/DevScope/ocr-smartdocumentor/wiki/custom-worker)
 * [2.5 Plugins ](https://github.com/DevScope/ocr-smartdocumentor/wiki/plugins)
 * [2.5.1 Scan Plugin ](https://github.com/DevScope/ocr-smartdocumentor/wiki/scan-plugin)
 * [2.5.2 Review Plugin ](https://github.com/DevScope/ocr-smartdocumentor/wiki/review-plugin)
