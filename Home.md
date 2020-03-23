@@ -39,7 +39,7 @@ Installation
 ============
 * [3.1 Checklist ](https://github.com/DevScope/ocr-smartdocumentor/wiki/checklist)
 * [3.1.1 Requirements ](https://github.com/DevScope/ocr-smartdocumentor/wiki/requirements)
-* [3.1.2 Firewall and Antivirus Exclusions (Servers & Clients)](https://github.com/DevScope/ocr-smartdocumentor/wiki/firewall-and-antivirus-exclusions-servers-clients)
+* [3.1.2 Firewall and Antivirus Exclusions](https://github.com/DevScope/ocr-smartdocumentor/wiki/firewall-and-antivirus-exclusions)
 * [3.2 Server Installation ](https://github.com/DevScope/ocr-smartdocumentor/wiki/server-installation)
 * [3.2.1 Install Setup ](https://github.com/DevScope/ocr-smartdocumentor/wiki/install-setup)
 * [3.2.2 Change the user running the windows service](https://github.com/DevScope/ocr-smartdocumentor/wiki/change-the-user-running-the-windows-service)
