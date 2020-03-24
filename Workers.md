@@ -21,51 +21,35 @@ deleted, moved to the storage folder or uploaded to any other storage.
 ##### Parameters
 
 -   **Folders** -- the folders to monitor.
-
 -   **FilePatterns** -- by default is used the following pattern
     \"\*.tif\|\*.tiff\|\*.pdf\|\*.jpg\|\*.png\".
-
 -   **SubFoldersLevel** -- How many sub-folders levels to monitor, root
     is 0.
-
 -   **TaskProperties** -- Allows to set pair of key and values in the
     task. Example: \"\_BatchName=User1;
     \_DocumentPreProccessedStatus=True\"
-
 -   **SearchTimerInterval** -- default 10000(in milliseconds),
     corresponds in 10 seconds.
-
 -   **InputFileDestination** -- as previously mentioned, where to move
     the read file. Delete, MoveToStorageID or MoveToConnectionString.
-
 -   **MoveDocStorageConnectionString** -- if MoveToConnectionString is
     selected it is needed a connection string.
-
 -   **DocSeparationEnabled** - \"true\" - Whether "True" or "False" if
     enabled.
-
 -   **DocSeparationMethod** - previously mentioned. Default is None but
     is accepted the values BlankPage, EveryNPages or Barcodes.
-
 -   **DocSeparationBarcodeType** -- Type or barcode, if enabled. Example
     Code128.
-
 -   **DocSeparationBarcodeValueIsRegExpression** - - \"true\" - Whether
     "True" or "False" if DocSeparationBarcodeValue is a regex.
-
 -   **DocSeparationBarcodeValue** -- The value of the barcode to detect.
     It can be regex.
-
 -   DocSeparationBarcodeMinConfidence -- 0 to 100.
-
 -   DocSeparationBarcodeTaskProperty -- name of the property.
-
 -   **BarcodeExcludePageWithBarcode** - \"true\" - Whether "True" or
     "False" if to remove the barcode page.
-
 -   **IgnoreBlankPagesEnabled** - \"true\" - Whether "True" or "False"
     if enabled.
-
 -   IgnoreBlankPagesThreshold - 0 to 8
 
 ### Custom Worker
