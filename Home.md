@@ -52,3 +52,7 @@ may appear in SmartDocumentor document processing.
 
 * [4.1 Log folder ](https://github.com/DevScope/ocr-smartdocumentor/wiki/log-folder)
 * [4.2 Database ](https://github.com/DevScope/ocr-smartdocumentor/wiki/database)
+
+Getting started
+============
+* [5.1 Demo Project ](https://github.com/DevScope/ocr-smartdocumentor/wiki/demo-project)
