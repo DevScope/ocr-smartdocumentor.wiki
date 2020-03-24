@@ -47,10 +47,12 @@ Installation
 
 Troubleshooting Overview
 ============
-* [4.1 Introduction ](https://github.com/DevScope/ocr-smartdocumentor/wiki/introduction-1)
-* [4.2 Log folder ](https://github.com/DevScope/ocr-smartdocumentor/wiki/log-folder)
-* [4.3 Database ](https://github.com/DevScope/ocr-smartdocumentor/wiki/database)
-* [4.3.1 Tables ](https://github.com/DevScope/ocr-smartdocumentor/wiki/tables)
-* [4.3.2 Queue States ](https://github.com/DevScope/ocr-smartdocumentor/wiki/queue-states)
-* [4.3.3 SmartDocumentor Task XML ](https://github.com/DevScope/ocr-smartdocumentor/wiki/smartdocumentor-task-xml)
-* [4.3.4 Documents in Tasks ](https://github.com/DevScope/ocr-smartdocumentor/wiki/documents-in-tasks)
+This chapter includes information to troubleshooting any problem that
+may appear in SmartDocumentor document processing.
+
+* [4.1 Log folder ](https://github.com/DevScope/ocr-smartdocumentor/wiki/log-folder)
+* [4.2 Database ](https://github.com/DevScope/ocr-smartdocumentor/wiki/database)
+* [4.2.1 Tables ](https://github.com/DevScope/ocr-smartdocumentor/wiki/tables)
+* [4.2.2 Queue States ](https://github.com/DevScope/ocr-smartdocumentor/wiki/queue-states)
+* [4.2.3 SmartDocumentor Task XML ](https://github.com/DevScope/ocr-smartdocumentor/wiki/smartdocumentor-task-xml)
+* [4.2.4 Documents in Tasks ](https://github.com/DevScope/ocr-smartdocumentor/wiki/documents-in-tasks)
