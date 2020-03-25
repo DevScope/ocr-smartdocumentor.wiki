@@ -2,8 +2,8 @@
 * Install SmartDocumentor. Get [latest stable version here](http://products.devscope.net/Releases/SmartDocumentor/Publish/SmartDocumentor-3.3.164.0.exe) and see [section 3 - installation](https://github.com/DevScope/ocr-smartdocumentor/wiki/checklist) if you need help. 
 * Contact us to the DevScope Support Team at support@devscope.net and let us know you are interested in using product, we will provide you with a licence and plafond as well as access to our API.
 
-### Activate your licence and plafond
-If you already have you licence and plafond and you haven't activate them, please check the [section 3.2 Server Installation](https://github.com/DevScope/ocr-smartdocumentor/wiki/server-installation) to proceed.
+### Activate your license and plafond
+If you already have you license and plafond and you haven't activate them, please check the [section 3.2 Server Installation](https://github.com/DevScope/ocr-smartdocumentor/wiki/server-installation) to proceed.
 
 ### Prepare the project
 
@@ -19,7 +19,7 @@ Open the cloned repository and check the files under **Demo**.
 
 > SmartDocumentor.GenericPlugin.Demo - Plugin solution. To better customize SmartDocumentor take a look on our [section 2.5 - Plugins](https://github.com/DevScope/ocr-smartdocumentor/wiki/plugins).
 
-This demo includes two work spaces, one with field capture, accessing our API, and other with template matching.
+This demo includes two workspaces, one with field capture, accessing our API, and other with template matching.
 The goal is to make a simple configuration so that you can start adapting SmartDocumentor to your solution now.
 
 ### Create local database
@@ -30,7 +30,7 @@ For this demo we'll create a local database with the name **SmartDocumentorDemo*
 
 ### Create storage shared folder
 Local storage must be accessible to the user under which SmartDocumentor is running.
-For this demos we'll create a folder named **GenericPluginDemo ** and share to everyone.
+For this demo we'll create a folder named **GenericPluginDemo ** and share to everyone.
 
 ![sharedfolder.png](https://raw.githubusercontent.com/DevScope/ocr-smartdocumentor/master/docs/media/sharedfolder.png "Shared Folder")
 
