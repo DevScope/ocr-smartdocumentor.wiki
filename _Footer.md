@@ -10,6 +10,6 @@ support@devscope.net
 +315 22 375 1350
 
 **Working Days/Hours:** 
-Mon-Fri/9:00AM-18:00PM
+Mon-Fri/9:00AM-19:00PM
 
 _Copyright © DevScope_
