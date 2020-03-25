@@ -6,6 +6,7 @@ Welcome to SmartDocumentor wiki.
 |  Version        | Date             | Changes          | Author          |
 | ---------------- |:----------------:|:----------------:|:---------------:|
 | V 1.0            | 17-02-2020       | Initial Document |Luís Maia        |
+| V 1.1            | 25-03-2020       | Demo Project     |Luís Maia        |
 
 Introduction
 ============
