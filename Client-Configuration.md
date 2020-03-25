@@ -13,4 +13,4 @@ file will be approached in the following sections.
 
 Inside the folder Workspaces it is possible to set one or many
 workspaces. Each workspace has a different name and
-**workspace.config.xml**, this workflow will be approached in the [2.2 Workflow ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workflow-1) section.
+**workspace.config.xml**, this workflow will be approached in the [2.2 Workflow ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workflow-settings) section.
