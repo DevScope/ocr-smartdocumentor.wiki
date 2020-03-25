@@ -1,6 +1,6 @@
 ### Prerequisites
 * Install SmartDocumentor. Get [latest stable version here](http://products.devscope.net/Releases/SmartDocumentor/Publish/SmartDocumentor-3.3.164.0.exe) and see [section 3 - installation](https://github.com/DevScope/ocr-smartdocumentor/wiki/checklist) if you need help. 
-* Contact us to the DevScope Support Team at support@devscope.net and let us know you are interested in using product, we will provide you with a licence and plafond as well as access to our API.
+* Contact us to the DevScope Support Team at support@devscope.net and let us know you are interested in using product, we will provide you with a license and plafond as well as access to our API.
 
 ### Activate your license and plafond
 If you already have you license and plafond and you haven't activate them, please check the [section 3.2 Server Installation](https://github.com/DevScope/ocr-smartdocumentor/wiki/server-installation) to proceed.
