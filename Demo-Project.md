@@ -19,10 +19,10 @@ Open the cloned repository and check the files under **Demo**.
 
 > SmartDocumentor.GenericPlugin.Demo - Plugin solution. To better customize SmartDocumentor take a look on our [section 2.5 - Plugins](https://github.com/DevScope/ocr-smartdocumentor/wiki/plugins).
 
-This demo includes two work spaces one with to field capture accessing our API and other with template.
+This demo includes two work spaces, one with field capture, accessing our API, and other with template matching.
 The goal is to make a simple configuration so that you can start adapting SmartDocumentor to your solution now.
 
-### Create local data base
+### Create local database
 SmartDocumentor manages tasks using a simple SQL database. This database must be accessible to the user under which SmartDocumentor is running.
 For this demo we'll create a local database with the name **SmartDocumentorDemo**.
 
@@ -35,7 +35,7 @@ For this demos we'll create a folder named **GenericPluginDemo ** and share to e
 ![sharedfolder.png](https://raw.githubusercontent.com/DevScope/ocr-smartdocumentor/master/docs/media/sharedfolder.png "Shared Folder")
 
 ### Edit/Check Storage Configuration
-Here you configure the access to the data base and local storage. See details under [section 2.1.2 - Storage Configuration](https://github.com/DevScope/ocr-smartdocumentor/wiki/storage-configuration)
+Here you configure the access to the database and local storage. See details under [section 2.1.2 - Storage Configuration](https://github.com/DevScope/ocr-smartdocumentor/wiki/storage-configuration)
 This file is already configured to run with the GenericPluginDemo database and shared folder. 
 
 ```
@@ -57,7 +57,7 @@ This file is already configured to run with the GenericPluginDemo database and s
 
 Our team will provide you with access to our API so you can benefit of automatic field extraction (such as vendor vat, dates, total net, tax value and more).
 
-Edit the file workspace.config.xml under Devscope_DemoInvoice and search for the IDs **WebApiUrl**, **WebApiKey** and  **WebApiSecret** you will find two matches for each, were you have to fill with the values that you got from our team.
+Edit the file workspace.config.xml under Devscope_DemoInvoice and search for the IDs **WebApiUrl**, **WebApiKey** and  **WebApiSecret** you will find two matches for each, here you have to fill with the values that you got from our team.
 
 ### Build the project and start developing  
 
