@@ -3,7 +3,7 @@
 * Contact us to the DevScope Support Team at support@devscope.net and let us know you are interested in using product, we will provide you with a license and plafond as well as access to our API.
 
 ### Activate your license and plafond
-If you already have you license and plafond and you haven't activate them, please check the [section 3.2 Server Installation](https://github.com/DevScope/ocr-smartdocumentor/wiki/Server-Installation/_edit#activate-smartdocumentor-license) to proceed.
+If you already have you license and plafond and you haven't activate them, please check the [section 3.2 Server Installation](https://github.com/DevScope/ocr-smartdocumentor/wiki/Server-Installation#license-and-plafond) to proceed.
 
 ### Prepare the project
 
