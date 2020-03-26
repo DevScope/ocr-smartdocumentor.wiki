@@ -20,13 +20,13 @@ Introduction
 * [1.1.6 SmartDocumentor's Assumptions ](https://github.com/DevScope/ocr-smartdocumentor/wiki/smartdocumentors-assumptions)
 * [1.1.7 Workflow ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workflow)
 * [1.2 Extensibility and future versions](https://github.com/DevScope/ocr-smartdocumentor/wiki/extensibility-and-future-versions)
+* [1.3 Licence and Plafond ](https://github.com/DevScope/ocr-smartdocumentor/wiki/plafond)
 
 Customize SmartDocumentor
 ============
 * [2.1 Client Configuration ](https://github.com/DevScope/ocr-smartdocumentor/wiki/client-configuration)
 * [2.1.1 Service Configuration ](https://github.com/DevScope/ocr-smartdocumentor/wiki/service-configuration)
 * [2.1.2 Storage Configuration ](https://github.com/DevScope/ocr-smartdocumentor/wiki/storage-configuration)
-* [2.1.3 Plafond ](https://github.com/DevScope/ocr-smartdocumentor/wiki/plafond)
 * [2.2 Workflow-Settings ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workflow-settings)
 * [2.2.1 Scan Station ](https://github.com/DevScope/ocr-smartdocumentor/wiki/scan-station)
 * [2.2.2 Review Station ](https://github.com/DevScope/ocr-smartdocumentor/wiki/review-station)
