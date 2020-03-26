@@ -37,4 +37,4 @@ Generate credentials.
 
 ![gcloudplatform.png](https://raw.githubusercontent.com/DevScope/ocr-smartdocumentor/master/docs/media/gcloudplatform7.png "Google Cloud Platform")
 
-Once You have the JSON file you can either rename it GooglePlafond.json and move it to SmartDocumentor\'s installation folder or pass the path to the file on the **OcrEngineCustomParams **option. 
+Once You have the JSON file you can either rename it GooglePlafond.json and move it to SmartDocumentor\'s installation folder or pass the path to the file on the **OcrEngineCustomParams** option. 
