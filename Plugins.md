@@ -2,7 +2,7 @@
 
 The scan plugin allows the creation of custom plugins. The settings and
 form adaptations are similar to the Review Plugin that is approached in
-the next section 2.5.2 Review Plugin
+the next section **Review Plugin**.
 
 !["sd_scanstation_plugin.png"](https://github.com/DevScope/ocr-smartdocumentor/blob/master/docs/media/sd_scanstation_plugin.png "Scan Station Plugin.png")
 
