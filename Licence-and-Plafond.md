@@ -6,4 +6,4 @@ The License.lic file is stored once inside the SmartDocumentor\'s folder and it\
 The Plafond.lic file is stored once, usually in the server machine under the SDConfig folder and
 is read by every client's machine, changing the plafond value each time a document passes through SmartDocumentor.
 
-### [See how to activate these on section Server-Installation License-and-Plafond](https://github.com/DevScope/ocr-smartdocumentor/wiki/Server-Installation#license-and-plafond)
+### [See how to activate License and Plafond.](https://github.com/DevScope/ocr-smartdocumentor/wiki/Server-Installation#license-and-plafond)
