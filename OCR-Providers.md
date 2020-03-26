@@ -8,9 +8,9 @@ If you have an account and want to start using this provider is very simple just
 
 ### 1. Go to _workspace.config.xml_ and change **OcrEngine** to Google.
 ```
-72.             <Setting Name="OcrEngine" Value="Google" />
-73.             <!-- OcrEngineCustomParams: plafondPath; saveGoogleOcr; settingsGoogleOcrPageModelPrefixFieldName -->
-74.             <Setting Name="OcrEngineCustomParams" Value=";False" />
+72.    <Setting Name="OcrEngine" Value="Google" />
+73.    <!-- OcrEngineCustomParams: plafondPath; saveGoogleOcr; settingsGoogleOcrPageModelPrefixFieldName -->
+74.    <Setting Name="OcrEngineCustomParams" Value=";False" />
 ```
 Optionally you can set  on **OcrEngineCustomParams** the additional parameters: 
 * plafondPath - default is a file named **GooglePlafond.json** inside SmartDocumentor\'s installation folder. Ex: _C:\Program Files (x86)\DevScope\SmartDocumentor\GooglePlafond.json_
