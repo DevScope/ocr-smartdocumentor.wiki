@@ -3,6 +3,7 @@ SmartDocumentor includes optical character recognition (OCR) extraction natively
 
 ### GOOGLE API
 Recently we added Google API as a external OCR provider for better performance in natural image documents.
+
 If you have and account and want to start using this provider is very simple just follow the next steps. 
 
 ### 1. Go to _workspace.config.xml_ and change **OcrEngine** to Google.
@@ -19,6 +20,7 @@ Optionally you can set  on **OcrEngineCustomParams** the additional parameters:
 ### 2. Get your credentials from Google so that SmartDocumentor can access your account plafond.
 
 From the Google Cloud Platform just download the access keys in the JSON format .
+
 First make sure you have a valid payment method.
 
 ![gcloudplatform.png](https://raw.githubusercontent.com/DevScope/ocr-smartdocumentor/master/docs/media/gcloudplatform.png "Google Cloud Platform")
