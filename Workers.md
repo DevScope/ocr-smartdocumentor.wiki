@@ -52,6 +52,31 @@ deleted, moved to the storage folder or uploaded to any other storage.
     if enabled.
 -   IgnoreBlankPagesThreshold - 0 to 8
 
+Setting Folder Monitor in the _workspace.config.xml_ should be similar to this: 
+```
+69.    <Pipeline Target="ProcessStation" RunAt="Service">
+70.      <StepList>
+71.        <Step Using="FolderMonitorWorker" To="FileImportedFromFolder">
+72.          <SettingList>
+73.            <Setting Name="Folders" Value="\\localhost\GenericPluginDemo\DemoInvoice\Input" />
+74.            <Setting Name="FilePatterns" Value="*.pdf|*.tif*" />
+75.            <Setting Name="TaskProperties" Value="_BatchName=PastaInput" />
+76.            <Setting Name="SearchTimerInterval" Value="30000" />
+76.            <Setting Name="InputFileDestination" Value="MoveToConnectionString" />
+77.            <Setting Name="MoveDocStorageConnectionString" Value="Provider=SDFilesystem;Path=\\localhost\GenericPluginDemo\DemoInvoice\Input_ARCHIVE;CredentialsMode=None;AuthProtocol=NTLM;IsPasswordSecure=True" />
+78.          </SettingList>
+79.        </Step>
+80.        <Step From="FileImportedFromFolder" Using="DocUploadWorker" To="DocFromFolderUploaded">
+81.          <RetryPolicyConfig Type="RetryN" NumberOfRetries="5" IntervalBetweenRetries="5" />
+82.          <SettingList />
+83.        </Step>
+84.        <Step From="DocFromFolderUploaded" Using="TaskUploadWorker" To="Workspace:ToProcess">
+85.          <RetryPolicyConfig Type="RetryN" NumberOfRetries="5" IntervalBetweenRetries="5" />
+86.          <SettingList />
+87.        </Step>
+
+```
+
 ### Custom Worker
 
 When creating a plugin, it is possible to implement custom workers. In
