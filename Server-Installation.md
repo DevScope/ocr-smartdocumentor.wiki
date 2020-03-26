@@ -89,6 +89,8 @@ Copy all custom files to the installation folder (C:\\Program Files
 
 22. Click "Ok"
 
+License and Plafond
+============
 ### Extract the HDI to generate the license
 
 This step if not necessary if you have an unlimited license.
