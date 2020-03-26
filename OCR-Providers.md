@@ -20,6 +20,7 @@ Optionally you can set  on **OcrEngineCustomParams** the additional parameters:
 
 From the Google Cloud Platform just download the access keys in the JSON format .
 First make sure you have a valid payment method.
+
 ![gcloudplatform.png](https://raw.githubusercontent.com/DevScope/ocr-smartdocumentor/master/docs/media/gcloudplatform.png "Google Cloud Platform")
 
 ![gcloudplatform.png](https://raw.githubusercontent.com/DevScope/ocr-smartdocumentor/master/docs/media/gcloudplatform2.png "Google Cloud Platform")
