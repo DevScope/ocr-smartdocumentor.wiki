@@ -101,7 +101,7 @@ This step if not necessary if you have an unlimited license.
 
 > ![](https://github.com/DevScope/ocr-smartdocumentor/blob/master/docs/media/ServiceConfig_license.png)
 
-3.  Send the information to DevScope so they can generate a new license.
+3.  Send the information to DevScope at support@devscope.net  so they can generate a new license. 
 
 ### Activate SmartDocumentor license
 
