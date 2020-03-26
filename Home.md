@@ -32,10 +32,10 @@ Customize SmartDocumentor
 * [2.2.2 Review Station ](https://github.com/DevScope/ocr-smartdocumentor/wiki/review-station)
 * [2.2.3 Process Station ](https://github.com/DevScope/ocr-smartdocumentor/wiki/process-station)
 * [2.3 Project Structure ](https://github.com/DevScope/ocr-smartdocumentor/wiki/project-structure)
-* [2.5 OCR Providers](https://github.com/DevScope/ocr-smartdocumentor/wiki/OCR-Providers)
-* [2.6 Workers ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workers)
-* [2.7 Plugins ](https://github.com/DevScope/ocr-smartdocumentor/wiki/plugins)
-* [2.8 Debug ](https://github.com/DevScope/ocr-smartdocumentor/wiki/debug)
+* [2.4 OCR Providers](https://github.com/DevScope/ocr-smartdocumentor/wiki/OCR-Providers)
+* [2.5 Workers ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workers)
+* [2.6 Plugins ](https://github.com/DevScope/ocr-smartdocumentor/wiki/plugins)
+* [2.7 Debug ](https://github.com/DevScope/ocr-smartdocumentor/wiki/debug)
 
 Installation 
 ============
