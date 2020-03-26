@@ -20,7 +20,7 @@ Introduction
 * [1.1.6 SmartDocumentor's Assumptions ](https://github.com/DevScope/ocr-smartdocumentor/wiki/smartdocumentors-assumptions)
 * [1.1.7 Workflow ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workflow)
 * [1.2 Extensibility and future versions](https://github.com/DevScope/ocr-smartdocumentor/wiki/extensibility-and-future-versions)
-* [1.3 Licence and Plafond ](https://github.com/DevScope/ocr-smartdocumentor/wiki/plafond)
+* [1.3 Licence and Plafond ](https://github.com/DevScope/ocr-smartdocumentor/wiki/Licence-and-Plafond)
 
 Customize SmartDocumentor
 ============
