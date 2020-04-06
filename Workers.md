@@ -61,7 +61,7 @@ task.
 
 ### Process Invoice
 
-Setting if the document is to send to field extraction is simplified with this worker. It was developed to be included inside the process station workflow and includes common configurations that may be considered before sending it to the API. Also allows the client to have its own keys and settings to the API.
+Setting if the document is to send to field extraction is simplified with this worker. It was developed to be included inside the process station workflow and includes common configurations that may be considered before sending the document to the API. Also allows the client to have its own keys and settings to the API.
 
 ##### Parameters
 
