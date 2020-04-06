@@ -27,37 +27,37 @@ The example that follows, shows how a simple is using **GenericPlugin**
 to read fields from a source and them process and write them into the
 task.
 ````
-1.  protected override void InitializeWorkerMain()
-2.	{
-3.	    if (WorkerSettings.TryGetValue("ForceExtractedFieldList", out string forceExtractedFieldListSetting))
-4.	    {
-5.	        if (!bool.TryParse(forceExtractedFieldListSetting, out forceExtractedFieldList))
-6.	        {
-7.	            throw new ArgumentException($"Invalid argument 'ForceExtractedFieldList'. Value: '{forceExtractedFieldListSetting}'.");
-8.	        }
-9.	    }
-10.	}
-11.	 
-12.	public override void ProcessItem(SDTask task)
-13.	{
-14.	    this.ExtractedFieldList = new List<ExtractedField>();
-15.	    this.OcrJobResultList = task.GetOrc();
-16.	    this.OcrJobResultByPageNumber = task.GetOrcByPageNumber();
-17.	    this.InvoiceData = task.GetInvoiceData();
-18.	    if (this.InvoiceData != null)
-19.	    {
-20.	        foreach (ExtractedField item in this.InvoiceData.Fields)
-21.	        {
-22.	            if ((string.IsNullOrEmpty(task.GetPropertyValue(item.FieldName)) || forceExtractedFieldList) &&
-23.	                    !string.IsNullOrEmpty(item.Entity?.Text))
-24.	            {
-25.	                this.AddOrReplaceExtractedField(item);
-26.	                task.SetPropertyValue(item.FieldName, item.Entity.GetEntityTextValue(item.FieldName, Editors.CaptureFieldDataType.String));
-27.	            }
-28.	        }
-29.	    }
-30.	    this.SetTaskData(task);
-31.	} 
+protected override void InitializeWorkerMain()
+{
+    if (WorkerSettings.TryGetValue("ForceExtractedFieldList", out string forceExtractedFieldListSetting))
+    {
+        if (!bool.TryParse(forceExtractedFieldListSetting, out forceExtractedFieldList))
+        {
+            throw new ArgumentException($"Invalid argument 'ForceExtractedFieldList'. Value: '{forceExtractedFieldListSetting}'.");
+        }
+    }
+}
+ 
+public override void ProcessItem(SDTask task)
+{
+    this.ExtractedFieldList = new List<ExtractedField>();
+    this.OcrJobResultList = task.GetOrc();
+    this.OcrJobResultByPageNumber = task.GetOrcByPageNumber();
+    this.InvoiceData = task.GetInvoiceData();
+    if (this.InvoiceData != null)
+    {
+        foreach (ExtractedField item in this.InvoiceData.Fields)
+        {
+            if ((string.IsNullOrEmpty(task.GetPropertyValue(item.FieldName)) || forceExtractedFieldList) &&
+                    !string.IsNullOrEmpty(item.Entity?.Text))
+            {
+                this.AddOrReplaceExtractedField(item);
+                task.SetPropertyValue(item.FieldName, item.Entity.GetEntityTextValue(item.FieldName, Editors.CaptureFieldDataType.String));
+            }
+        }
+    }
+    this.SetTaskData(task);
+} 
 ````
 
 
