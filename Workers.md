@@ -7,6 +7,7 @@ Here we show how to configure:
 1. [Custom Worker](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#custom-worker)
 1. [Process Invoice](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#process-invoice)
 1. [Folder Monitor](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#folder-monitor)
+1. [Pop3 Monitor](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#pop3-monitor)
 
 ### Custom Worker
 
@@ -59,9 +60,10 @@ task.
 31.	} 
 ````
 
+
 ### Process Invoice
 
-Setting if the document is to send to field extraction is simplified with this worker. It was developed to be included inside the process station workflow and includes common configurations that may be considered before sending the document to the API. Also allows the client to have its own keys and settings to the API.
+Setting if the document is to send to field extraction is simplified with this worker. It was developed under Generic Plugin Workers and is to be included inside the process station workflow. It includes common configurations that may be considered before sending the document to the API. Also allows the client to have its own keys and settings to the API.
 
 ##### Parameters
 
@@ -73,7 +75,7 @@ Setting if the document is to send to field extraction is simplified with this w
 * **UseTaskOCR** -- If \"false\" SmartDocumentor runs the OCR before sending to the API, this will not attach the OCR to the task;
 * **UseOnlyFirstPage** -- If \"false\" and document has more than one page SmartDocumentor will use both fisrt and last page to detect entities.
 
-Setting Folder Monitor in the _workspace.config.xml_ should be similar to this: 
+Setting Process Invoice in the _workspace.config.xml_ should be similar to this: 
 
 ````
 <Step From="OCRCompleted" Using="ProcessInvoiceWorker" To="DocumentRecognized" Assembly="SmartDocumentor.GenericPlugin" Namespace="SmartDocumentor.GenericPlugin.Workers">
@@ -88,6 +90,7 @@ Setting Folder Monitor in the _workspace.config.xml_ should be similar to this:
   </SettingList>
 </Step>
 ````
+
 
 ### Folder Monitor
 
@@ -161,3 +164,37 @@ Setting Folder Monitor in the _workspace.config.xml_ should be similar to this:
 87.        </Step>
 
 ```
+
+### Pop3 Monitor
+
+In alternative to other input origins it is possible to configure an email as source for the documents. The configuration is facilitated by this worker, in which it is only needed to configure the host information as well as the account user and password. What the worker will do is try to get valid attachments from emails and create a new task from the resulting file. 
+
+##### Parameters
+
+* **Hostname** -- Connection hostname;
+* **Port** -- Connection port;
+* **UseSSL** -- If to use SSL;
+* **Username** -- Account username;
+* **Password** -- Account password;
+* **SearchTimerInterval** -- Get email messages time interval in millisecond;
+* **MinimumAttachmentHeight** -- File Minimum Height;
+* **MinimumAttachmentWidth** -- File Minimum Width;
+* **ValidAttachmentFileExtensions** -- File Valid Extensions.
+
+Setting Pop3 Monitor in the _workspace.config.xml_ should be similar to this: 
+
+````
+<Step Using="Pop3MonitorWorker" To="FileImportedFromFolder">
+  <SettingList>
+    <Setting Name="Hostname" Value="Outlook.office365.com" />
+    <Setting Name="Port" Value="995" />
+    <Setting Name="UseSSL" Value="True" />
+    <Setting Name="Password" Value="Password" />
+    <Setting Name="Username" Value="Username" />
+    <Setting Name="SearchTimerInterval" Value="90000" />
+    <Setting Name="MinimumAttachmentHeight" Value="800" />
+    <Setting Name="MinimumAttachmentWidth" Value="500" />
+    <Setting Name="ValidAttachmentFileExtensions" Value=".jpg|.jpeg|.bmp|.tif|.tiff|.png|.pdf" />
+  </SettingList>
+</Step>
+````
