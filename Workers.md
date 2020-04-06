@@ -3,8 +3,93 @@
 SmartDocumentor implements workers to read, process and review
 documents. It is possible to adjust settings of the pre-built plugins or
 create new plugins to interact differently with SmartDocumentor.
+Here we show how to configure:
+1. [Custom Worker](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#custom-worker)
+1. [Process Invoice](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#process-invoice)
+1. [Folder Monitor](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#folder-monitor)
 
-#### Folder Monitor
+### Custom Worker
+
+When creating a plugin, it is possible to implement custom workers. In
+order to initiate a new worker first the class must inherit from
+**BaseWorker**:
+````
+17.	public class GenericOutputWorker : BaseWorker
+18.	    {}
+
+````
+
+In addition, there are two methods that must be overwritten, first is
+**InitializeWorkerMain** and second **ProcessItem**.
+
+The example that follows, shows how a simple is using **GenericPlugin**
+to read fields from a source and them process and write them into the
+task.
+````
+1.  protected override void InitializeWorkerMain()
+2.	{
+3.	    if (WorkerSettings.TryGetValue("ForceExtractedFieldList", out string forceExtractedFieldListSetting))
+4.	    {
+5.	        if (!bool.TryParse(forceExtractedFieldListSetting, out forceExtractedFieldList))
+6.	        {
+7.	            throw new ArgumentException($"Invalid argument 'ForceExtractedFieldList'. Value: '{forceExtractedFieldListSetting}'.");
+8.	        }
+9.	    }
+10.	}
+11.	 
+12.	public override void ProcessItem(SDTask task)
+13.	{
+14.	    this.ExtractedFieldList = new List<ExtractedField>();
+15.	    this.OcrJobResultList = task.GetOrc();
+16.	    this.OcrJobResultByPageNumber = task.GetOrcByPageNumber();
+17.	    this.InvoiceData = task.GetInvoiceData();
+18.	    if (this.InvoiceData != null)
+19.	    {
+20.	        foreach (ExtractedField item in this.InvoiceData.Fields)
+21.	        {
+22.	            if ((string.IsNullOrEmpty(task.GetPropertyValue(item.FieldName)) || forceExtractedFieldList) &&
+23.	                    !string.IsNullOrEmpty(item.Entity?.Text))
+24.	            {
+25.	                this.AddOrReplaceExtractedField(item);
+26.	                task.SetPropertyValue(item.FieldName, item.Entity.GetEntityTextValue(item.FieldName, Editors.CaptureFieldDataType.String));
+27.	            }
+28.	        }
+29.	    }
+30.	    this.SetTaskData(task);
+31.	} 
+````
+
+### Process Invoice
+
+Setting if the document is to send to field extraction is simplified with this worker. It was developed to be included inside the process station workflow and includes common configurations that may be considered before sending it to the API. Also allows the client to have its own keys and settings to the API.
+
+##### Parameters
+
+* **WebApiUrl** -- SmartDocumentor's API URL;
+* **WebApiKey** -- SmartDocumentor's Key;
+* **WebApiSecret** -- SmartDocumentor's Secret; 
+* **RemoveVendorVATMetadataField** -- Removes the VendorVAT field if this field on only on the template metadata. When this field in only on the template metadata, it will have no bounds.
+* **RemoveCalculatedFields** -- Removes all fields that were automatically calculated by SmartDocumentor API;
+* **UseTaskOCR** -- If \"false\" SmartDocumentor runs the OCR before sending to the API, this will not attach the OCR to the task;
+* **UseOnlyFirstPage** -- If \"false\" and document has more than one page SmartDocumentor will use both fisrt and last page to detect entities.
+
+Setting Folder Monitor in the _workspace.config.xml_ should be similar to this: 
+
+````
+<Step From="OCRCompleted" Using="ProcessInvoiceWorker" To="DocumentRecognized" Assembly="SmartDocumentor.GenericPlugin" Namespace="SmartDocumentor.GenericPlugin.Workers">
+  <SettingList>
+    <Setting Name="WebApiUrl" Value="" />
+    <Setting Name="WebApiKey" Value="" />
+    <Setting Name="WebApiSecret" Value="" />
+    <Setting Name="RemoveCalculatedFields" Value="False" />
+    <Setting Name="CustomerFiscalNumber" Value="" />
+    <Setting Name="UseTaskOCR" Value="False" />
+    <Setting Name="UseOnlyFirstPage" Value="false" />
+  </SettingList>
+</Step>
+````
+
+### Folder Monitor
 
 One of the common documents input it\'s by folder, for that
 SmartDocumentor contains a folder monitor worker that will allow process
@@ -76,54 +161,3 @@ Setting Folder Monitor in the _workspace.config.xml_ should be similar to this:
 87.        </Step>
 
 ```
-
-### Custom Worker
-
-When creating a plugin, it is possible to implement custom workers. In
-order to initiate a new worker first the class must inherit from
-**BaseWorker**:
-````
-17.	public class GenericOutputWorker : BaseWorker
-18.	    {}
-
-````
-
-In addition, there are two methods that must be overwritten, first is
-**InitializeWorkerMain** and second **ProcessItem**.
-
-The example that follows, shows how a simple is using **GenericPlugin**
-to read fields from a source and them process and write them into the
-task.
-````
-1.  1.	protected override void InitializeWorkerMain()
-2.	{
-3.	    if (WorkerSettings.TryGetValue("ForceExtractedFieldList", out string forceExtractedFieldListSetting))
-4.	    {
-5.	        if (!bool.TryParse(forceExtractedFieldListSetting, out forceExtractedFieldList))
-6.	        {
-7.	            throw new ArgumentException($"Invalid argument 'ForceExtractedFieldList'. Value: '{forceExtractedFieldListSetting}'.");
-8.	        }
-9.	    }
-10.	}
-11.	 
-12.	public override void ProcessItem(SDTask task)
-13.	{
-14.	    this.ExtractedFieldList = new List<ExtractedField>();
-15.	    this.OcrJobResultList = task.GetOrc();
-16.	    this.OcrJobResultByPageNumber = task.GetOrcByPageNumber();
-17.	    this.InvoiceData = task.GetInvoiceData();
-18.	    if (this.InvoiceData != null)
-19.	    {
-20.	        foreach (ExtractedField item in this.InvoiceData.Fields)
-21.	        {
-22.	            if ((string.IsNullOrEmpty(task.GetPropertyValue(item.FieldName)) || forceExtractedFieldList) &&
-23.	                    !string.IsNullOrEmpty(item.Entity?.Text))
-24.	            {
-25.	                this.AddOrReplaceExtractedField(item);
-26.	                task.SetPropertyValue(item.FieldName, item.Entity.GetEntityTextValue(item.FieldName, Editors.CaptureFieldDataType.String));
-27.	            }
-28.	        }
-29.	    }
-30.	    this.SetTaskData(task);
-31.	} 
-````
