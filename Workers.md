@@ -8,7 +8,7 @@ Here we show how to configure:
 1. [Process Invoice](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#process-invoice)
 1. [Folder Monitor](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#folder-monitor)
 1. [Pop3 Monitor](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#pop3-monitor)
-
+1. [Document Publisher](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#document-publisher)
 ---
 ### Custom Worker
 
@@ -216,4 +216,51 @@ Setting Pop3 Monitor in the _workspace.config.xml_ should be similar to this:
     <Setting Name="ValidAttachmentFileExtensions" Value=".jpg|.jpeg|.bmp|.tif|.tiff|.png|.pdf" />
   </SettingList>
 </Step>
+````
+
+### Document Publisher
+
+Clients have the need to storage the documents once they have processed the information they need. This worker is used in our pipelines a lot of times, and it makes the requirement of saving into folder or uploading to SharePoint very easy. 
+
+##### Parameters
+
+* **DocumentExistsException** -- Document exists exception Queue Id;
+* **StorageConnectionString** -- This field requires a provider and the data to connect to it.The parameters for the connection string are separated by ';' (semicolon). Currently we support the following providers, see the parameters for each one:
+    * __sdsharepoint__ - ListName; ListFolder; Username; Password; CredentialsMode; AuthTargetUrl; WebUrl; IsPasswordSecure;
+    * __sdsharepointonline__ - ListName; ListFolder; Username; Password; CredentialsMode; AuthTargetUrl; WebUrl; IsPasswordSecure;
+    * __sdfilesystem__ - Path; CredentialsMode; AuthProtocol; IsPasswordSecure;
+    
+* **Filename** -- Opcional, it can contain tags for the task fields;
+* **OverwriteDestinationFile** -- "true" if to overwrite destination file;
+* **ConvertToSearchablePdf** -- Convert to Searchable PDF;
+* **ConvertToPdf** -- Convert to PDF;
+* **SearchablePdfAutoDeskew** -- Automatically deskew image when creating Searchable PDF;
+* **SearchablePdfPageImageColor** -- Set the image color (Bitonal, Grayscale, Color or AutoDetect);
+* **PathImageZones** -- Path image zones;
+* **DocumentExistsMessage** -- Custom document exists message;
+* **TrimFilename** -- "true" if to trim filename;
+* **MetadataWhitelist** -- Task properties to be white listed.
+
+Setting Document Publisher in the _workspace.config.xml_ should be similar to this:
+
+````
+<Step From="WaitingRequest" Using="DocumentPublisherWorker" To="Integrated">
+  <RetryPolicyConfig Type="RetryN" NumberOfRetries="0" IntervalBetweenRetries="0" />
+  <SettingList>
+    <Setting Name="StorageConnectionString" Value="Provider=sdsharepointonline;ListName=acccount;ListFolder=SupplierInvoices/AwaitingDeliveryNote/{$ Year}/;Username=user@devscope.net;Password=password;CredentialsMode=SpecificUser;AuthTargetUrl=https://devscope.sharepoint.com;AuthProtocol=MSOnlineClaims;WebUrl=https://devscope.sharepoint.com;IsPasswordSecure=False;"/>
+    <Setting Name="Filename" Value="{$taskelement1}_{$taskelement2}_{$taskelement3}.pdf" />
+    <Setting Name="Subject" Value="{$Subject}" />
+    <Setting Name="TrimFilename" Value="true" />
+    <Setting Name="OverwriteDestinationFile" Value="True" />
+    <Setting Name="ConvertToSearchablePdf" Value="True" />
+    <Setting Name="MetadataWhitelist" Value="Year" />
+    <Setting Name="DocumentExistsException" Value="workspace:Error" />
+    <Setting Name="DocumentExistsMessage" Value="It was not possible to send to the folder of documents awaiting order. There is a file with the name {Path} {Filename}." />
+  </SettingList>
+</Step>
+````
+
+If you want to use save to the file system replace the StorageConnectionString parameter by something similar to this:
+````
+<Setting Name="StorageConnectionString" Value="Provider=sdfilesystem;Path=C:\devscope\SmartDocumentorClients\Client\Output;CredentialsMode=None;AuthProtocol=NTLM;IsPasswordSecure=False" />
 ````
