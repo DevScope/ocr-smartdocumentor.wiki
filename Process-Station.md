@@ -82,5 +82,6 @@ Inside this block it is showed how to set multiples paths after the same step. H
 121.	</Pipeline>
 ```
 
-Integration process can be personalized from the client\'s plugin. It\'s common from the clients to require to be kept a pdf file with the original document and to write to a specific API our XML file. Here we are outputting the file to an output folder.
+Integration process can be personalized from the client\'s plugin. It\'s common from the clients to require to be kept a PDF file with the original document and to write to a specific API our XML file. Here we are outputting the file to an output folder.
 
+This is a high level view of the configuration part of the process station. Please take a look at our [SmartDocumentor Workers Documentation](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers) to see more about each process. 
