@@ -219,6 +219,7 @@ Setting Pop3 Monitor in the _workspace.config.xml_ should be similar to this:
 </Step>
 ````
 
+---
 ### Document Publisher
 
 Clients have the need to storage the documents once they have processed the information they need. This worker is used in our pipelines a lot of times, and it makes the requirement of saving into folder or uploading to SharePoint very easy. 
@@ -266,6 +267,7 @@ If you want to use save to the file system replace the StorageConnectionString p
 <Setting Name="StorageConnectionString" Value="Provider=sdfilesystem;Path=C:\devscope\SmartDocumentorClients\Client\Output;CredentialsMode=None;AuthProtocol=NTLM;IsPasswordSecure=False" />
 ````
 
+---
 ### Router Worker
 In the workflow some times it is required that for the same step different actions may occur, to simplify that SmartDocumentor implements the router worker. Router does only one thing it takes the settings that start with route and sets the next state based on the values of the task elements.  
 
