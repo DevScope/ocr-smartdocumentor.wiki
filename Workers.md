@@ -176,6 +176,7 @@ In alternative to other input origins it is possible to configure an email as so
 * **Username** -- Account username;
 * **Password** -- Account password;
 * **SearchTimerInterval** -- Get email messages time interval in millisecond;
+* **TaskProperties** -- List of custom properties to insert on the task, separated by ';' (semicolon) ;
 * **MinimumAttachmentHeight** -- File Minimum Height;
 * **MinimumAttachmentWidth** -- File Minimum Width;
 * **ValidAttachmentFileExtensions** -- File Valid Extensions.
@@ -191,6 +192,7 @@ Setting Pop3 Monitor in the _workspace.config.xml_ should be similar to this:
     <Setting Name="Password" Value="Password" />
     <Setting Name="Username" Value="Username" />
     <Setting Name="SearchTimerInterval" Value="90000" />
+    <Setting Name="TaskProperties" Value="CustomProperty=CustomValue;CustomProperty_1=CustomValue_1" />
     <Setting Name="MinimumAttachmentHeight" Value="800" />
     <Setting Name="MinimumAttachmentWidth" Value="500" />
     <Setting Name="ValidAttachmentFileExtensions" Value=".jpg|.jpeg|.bmp|.tif|.tiff|.png|.pdf" />
