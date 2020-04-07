@@ -168,6 +168,24 @@ Setting Folder Monitor in the _workspace.config.xml_ should be similar to this:
 
 In alternative to other input origins it is possible to configure an email as source for the documents. The configuration is facilitated by this worker, in which it is only needed to configure the host information as well as the account user and password. What the worker will do is try to get valid attachments from emails and create a new task from the resulting file. 
 
+
+For this worker it will be needed to use the Management Station in order to encrypt the password.
+
+#### Adding Pop3 Monitor to the Demo Project
+This is a good example of how to use the management station on an existing work space configuration.
+1. Open management station - make sure you [configure the configuration path](https://github.com/DevScope/ocr-smartdocumentor/wiki/server-installation#configure-the-configuration-path) ;
+2. On the workspace editor open the workspace and from the pipelines select ProcessStation ; 
+3. On the top bar select **Activities** > **Data Acquisition** > **Email (Pop3) Monitor**;
+
+!["pop3worker.png"](https://github.com/DevScope/ocr-smartdocumentor/blob/master/docs/media/pop3worker.png "Pop3 Worker")
+
+4. On The Properties tab on the left side select the three dots on the password field to open the **Password Editor** and insert the account password. When you click OK it will encrypt the password and that's the password that will be written in the configuration. Fill the rest of the elements for the email account.
+
+5. Finally it is possible to connect the Pop3MailMonitor to the FileImportedFromFolder state. Just drag from one of the squares in the sides of the Pop3MailMonitor to one of the squates on the FileImportedFromFolder and a connection will be made. This will link the worker to the existing configuration and now it is possible to get documents both from folder monitor and email. 
+
+!["pop3worker1.png"](https://github.com/DevScope/ocr-smartdocumentor/blob/master/docs/media/pop3worker1.png "Pop3 Worker")
+
+
 ##### Parameters
 
 * **Hostname** -- Connection hostname;
