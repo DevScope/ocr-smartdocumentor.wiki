@@ -9,6 +9,7 @@ Here we show how to configure:
 1. [Folder Monitor](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#folder-monitor)
 1. [Pop3 Monitor](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#pop3-monitor)
 1. [Document Publisher](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#document-publisher)
+1. [Router Worker](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#router-worker)
 ---
 ### Custom Worker
 
@@ -264,3 +265,81 @@ If you want to use save to the file system replace the StorageConnectionString p
 ````
 <Setting Name="StorageConnectionString" Value="Provider=sdfilesystem;Path=C:\devscope\SmartDocumentorClients\Client\Output;CredentialsMode=None;AuthProtocol=NTLM;IsPasswordSecure=False" />
 ````
+
+### Router Worker
+In the workflow some times it is required that for the same step different actions may occur, to simplify that SmartDocumentor implements the router worker. Router does only one thing it takes the settings that start with route and sets the next state based on the values of the task elements.  
+
+To help understand we implemented an example of how to build a custom action and them use router worker to help decide the next step inside de Demo Project.
+
+##### Parameters
+* **route:**_\<any next step\>_ -- the value can use any of the task elements inside \{\} followed by the expected value.
+
+
+Demo Example:
+
+````
+23.	protected override void InitializeWorkerMain()
+24.	{
+25.	    base.InitializeWorkerMain();
+26.	 
+27.	    // Custom
+28.	    if (WorkerSettings.TryGetValue("MinConfidence", out string minConfidenceString))
+29.	    {
+30.	        if (!int.TryParse(minConfidenceString, out MinConfidence))
+31.	        {
+32.	            throw new ArgumentException($"Invalid argument 'MinConfidence'. Value: '{minConfidenceString}'.");
+33.	        }
+34.	    }
+35.	 
+36.	    if (WorkerSettings.TryGetValue("ConfidencePropertyName", out ConfidencePropertyName))
+37.	    {
+38.	    }
+39.	 
+40.	    if (WorkerSettings.TryGetValue("ConfidenceEnabled", out string confidenceEnabledString))
+41.	    {
+42.	        if (!bool.TryParse(confidenceEnabledString, out ConfidenceEnabled))
+43.	        {
+44.	            throw new ArgumentException($"Invalid argument 'ConfidenceEnabled'. Value: '{confidenceEnabledString}'.");
+45.	        }
+46.	    }
+47.	}
+````
+
+First we created a custom code to get the MinConfidence, ConfidencePropertyName and ConfidenceEnabled from the workspace configuration. As these are set inside the ProcessDocumentWorker class we had to add this as settings under the steps that calls this class.
+
+
+````
+85.	private void CheckConfidence(SDTask item)
+86.	        {
+87.	            if (!ConfidenceEnabled)
+88.	            {
+89.	                return;
+90.	            }
+91.	 
+92.	            var confidenceAverage = this.ExtractedFieldList.Average(c => c.Entity?.Confidence ?? 0);
+93.	            if (confidenceAverage > MinConfidence)
+94.	            {
+95.	                item.SetPropertyValue(ConfidencePropertyName, bool.TrueString);
+96.	 
+97.	            }
+98.	            else
+99.	            {
+100.	                item.SetPropertyValue(ConfidencePropertyName, bool.FalseString);
+101.	            }
+102.	        }
+````
+Then we just created the logic that we wanted to ensure for our confidence check and set the result to a variable in the task.
+
+After  that we can include this logic into our process station workflow.
+
+Setting Router Worker in the _workspace.config.xml_ should be similar to this:
+
+````
+<Step From="Workspace:ConfidenceCheck" Using="RouterWorker" To="Workspace:ToReview">
+  <SettingList>
+    <Setting Name="route:Integrate" Value="&quot;{ConfidenceCheck}&quot;==&quot;True&quot;" />
+    <Setting Name="route:Workspace:ToReview" Value="&quot;{ConfidenceCheck}&quot;==&quot;False&quot;" />
+  </SettingList>
+</Step>
+````
+
