@@ -332,6 +332,8 @@ Then we just created the logic that we wanted to ensure for our confidence check
 
 After  that we can include this logic into our process station workflow.
 
+To see the full code please see our [Demo Project](https://github.com/DevScope/ocr-smartdocumentor/wiki/demo-project).
+
 Setting Router Worker in the _workspace.config.xml_ should be similar to this:
 
 ````
