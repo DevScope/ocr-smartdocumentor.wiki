@@ -350,7 +350,7 @@ Setting Router Worker in the _workspace.config.xml_ should be similar to this:
 
 ---
 ### Move Task To History
-After processing the tasks, the last state is commonly _Workspace:Final_, but it is common to move these processed documents into a different database that is usually TasksHistory. The move task to history worker helps to keep the  querying of the Tasks database faster, and also give different actions to take after the last step, such as move files to a certain storage or to reduce the amount of filed inside the task.
+After processing the tasks, the last state is commonly _Workspace:Final_, but it is common to move these processed documents into a different database that is usually TasksHistory. This worker helps to keep the  querying of the Tasks database faster, and also gives different actions to take after the last step. It allows to move files to a certain storage or to reduce the amount of fields inside the task.
 
 ##### Parameters
 * **DocFileDestination** -- The document destination accepts the values **NoAction**, **Delete**, **MoveToStorageID** and **MoveToConnectionString**. Expect for the NoAction all the other parameters will move the task from the Tasks database to the TasksHistory database and delete the file from the storage. So you should pass an additional setting named "**DeleteSourceDoc**" that will be read on deleting action, to decide if to delete the file;
