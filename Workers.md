@@ -10,6 +10,7 @@ Here we show how to configure:
 1. [Pop3 Monitor](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#pop3-monitor)
 1. [Document Publisher](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#document-publisher)
 1. [Router Worker](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#router-worker)
+1. [Move Task To History](https://github.com/DevScope/ocr-smartdocumentor/wiki/Workers#move-task-to-history)
 ---
 ### Custom Worker
 
@@ -347,3 +348,27 @@ Setting Router Worker in the _workspace.config.xml_ should be similar to this:
 </Step>
 ````
 
+---
+### Move Task To History
+
+
+##### Parameters
+DocFileDestination -- Documents Destination;
+MoveDocStorageId -- Storage ID;
+MoveDocStorageConnectionString -- Connection String;
+PropertiesToRemove -- Task Properties To Remove;
+
+
+Setting Move Task To History Worker in the _workspace.config.xml_ should be similar to this:
+
+````
+<Step From="Workspace:Final" Using="MoveTaskToHistoryWorker" To="Workspace:History">
+  <RetryPolicyConfig Type="RetryN" NumberOfRetries="3" IntervalBetweenRetries="5" />
+  <SettingList>
+    <Setting Name="DeleteSourceDoc" Value="False" />
+    <Setting Name="PropertiesToRemove" Value="_OcrPageModel_\d+|InvoiceData|InvoiceLearningContext" />
+    <Setting Name="DocFileDestination" Value="MoveToConnectionString" />
+    <Setting Name="MoveDocStorageConnectionString" Value="Provider=sdfilesystem;Path=E:\Smartdocumentor\SmartDoc\SDDocs_Processed;CredentialsMode=None;AuthProtocol=NTLM;IsPasswordSecure=True" />
+  </SettingList>
+</Step>
+````
