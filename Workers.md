@@ -353,11 +353,10 @@ Setting Router Worker in the _workspace.config.xml_ should be similar to this:
 
 
 ##### Parameters
-DocFileDestination -- Documents Destination;
-MoveDocStorageId -- Storage ID;
-MoveDocStorageConnectionString -- Connection String;
-PropertiesToRemove -- Task Properties To Remove;
-
+* **DocFileDestination** -- Documents destination this setting accepts the values NoAction, Delete, MoveToStorageID and MoveToConnectionString. Expect for the NoAction all the other parameters will delete the task and the file so you should pass anadditional setting "**DeleteSourceDoc**" that will be read when deleting action, to decide if to delete the file as well;
+* **MoveDocStorageId** -- Storage id, if you selected MoveToStorageID you have to pass here the storage identification;
+* **MoveDocStorageConnectionString** -- Connection string, if you selected MoveToConnectionString you have to pass here the storage identification, it can be a folder or a SharePoint location - see the Document Publisher Worker to see the configurations for each provider;
+* **PropertiesToRemove** -- Properties to remove from the task. For example if you want to make your task lighter for storage just remove the OCR. 
 
 Setting Move Task To History Worker in the _workspace.config.xml_ should be similar to this:
 
