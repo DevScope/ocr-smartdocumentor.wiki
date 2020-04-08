@@ -350,10 +350,10 @@ Setting Router Worker in the _workspace.config.xml_ should be similar to this:
 
 ---
 ### Move Task To History
-
+After processing the tasks, the last state is commonly _Workspace:Final_, but it is common to move these processed documents into a different database that is usually TasksHistory. The move task to history worker helps to keep the  querying of the Tasks database faster, and also give different actions to take after the last step, such as move files to a certain storage or to reduce the amount of filed inside the task.
 
 ##### Parameters
-* **DocFileDestination** -- Documents destination this setting accepts the values NoAction, Delete, MoveToStorageID and MoveToConnectionString. Expect for the NoAction all the other parameters will delete the task and the file so you should pass anadditional setting "**DeleteSourceDoc**" that will be read when deleting action, to decide if to delete the file as well;
+* **DocFileDestination** -- The document destination accepts the values **NoAction**, **Delete**, **MoveToStorageID** and **MoveToConnectionString**. Expect for the NoAction all the other parameters will move the task from the Tasks database to the TasksHistory database and delete the file from the storage. So you should pass an additional setting named "**DeleteSourceDoc**" that will be read on deleting action, to decide if to delete the file;
 * **MoveDocStorageId** -- Storage id, if you selected MoveToStorageID you have to pass here the storage identification;
 * **MoveDocStorageConnectionString** -- Connection string, if you selected MoveToConnectionString you have to pass here the storage identification, it can be a folder or a SharePoint location - see the Document Publisher Worker to see the configurations for each provider;
 * **PropertiesToRemove** -- Properties to remove from the task. For example if you want to make your task lighter for storage just remove the OCR. 
@@ -371,3 +371,4 @@ Setting Move Task To History Worker in the _workspace.config.xml_ should be simi
   </SettingList>
 </Step>
 ````
+
