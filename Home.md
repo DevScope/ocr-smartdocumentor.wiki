@@ -1,7 +1,7 @@
 ![smartdocumentor.png](https://raw.githubusercontent.com/DevScope/ocr-smartdocumentor/master/docs/media/smartdocumentor.png "SmartDocumentor")
 
 # Technical Documentation
-Welcome to SmartDocumentor wiki. 
+Welcome to SmartDocumentor wiki.  
 
 |  Version        | Date             | Changes          | Author          |
 | ---------------- |:----------------:|:----------------:|:---------------:|
