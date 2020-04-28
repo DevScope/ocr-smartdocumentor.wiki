@@ -35,7 +35,7 @@ Customize SmartDocumentor
 * [2.4 OCR Providers](https://github.com/DevScope/ocr-smartdocumentor/wiki/OCR-Providers)
 * [2.5 Workers ](https://github.com/DevScope/ocr-smartdocumentor/wiki/workers)
 * [2.6 Plugins ](https://github.com/DevScope/ocr-smartdocumentor/wiki/plugins)
-* [2.7 Programing](https://github.com/DevScope/ocr-smartdocumentor/wiki/programing)
+* [2.7 Programing with SDK](https://github.com/DevScope/ocr-smartdocumentor/wiki/Programing-with-SDK)
 * [2.8 Debug ](https://github.com/DevScope/ocr-smartdocumentor/wiki/debug)
 
 Installation 
