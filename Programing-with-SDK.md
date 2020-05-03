@@ -117,7 +117,7 @@ using (PageBitmapResponse response = imageDocument.GetImageByIndex(request))
 }
 ```
 
-I the PDF file does not contains text or if we need to do the OCR extraction from an image we need to use the OCR engine.
+I the PDF file does not contains embedded text or if we need to do the OCR extraction from an image, we need to use the OCR engine.
 So for example we could just add up to the previous code:
 
 ```
@@ -138,7 +138,7 @@ using (IOcrEngine ocrEngine = OcrFactory.CreateOcrEngineAuto()
 ```
 
 
-Once again if we want to do this using SmartDocumentor's workers this options already built in to the **OCRExtractionWorker**. The next settings in a PDf file will check if the PDF contains text inf not will do the OCR and save the text result from the first page in the task. 
+Once again if we want to do this using SmartDocumentor's workers this options already built in to the **OCRExtractionWorker**. The next settings, in a PDf file, will check if the PDF contains embedded text and if not will do the OCR and save the text result from the first page in the task. 
 
 ```
 <Step From="ToProcess" Using="OCRExtractionWorker" To="OCRCompleted">
