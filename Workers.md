@@ -129,6 +129,7 @@ deleted, moved to the storage folder or uploaded to any other storage.
     enabled.
 -   **DocSeparationMethod** - previously mentioned. Default is None but
     is accepted the values BlankPage, EveryNPages or Barcodes.
+-   **DocSeparationEveryNPagesPageSetCount** - If DocSeparationMethod is EveryNPages it is required to set the value to a integer value.
 -   **DocSeparationBarcodeType** -- Type or barcode, if enabled. Example
     Code128.
 -   **DocSeparationBarcodeValueIsRegExpression** - - \"true\" - Whether
